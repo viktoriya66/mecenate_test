@@ -22,8 +22,13 @@ React Native + Expo + TypeScript приложение с экраном лент
 
 ## Installation
 
+```bash
 npm install
+```
+
+```bash
 npx expo start
+```
 
 ##Create a .env file in the project root:
 EXPO_PUBLIC_API_BASE_URL=https://k8s.mectest.ru/test-app
