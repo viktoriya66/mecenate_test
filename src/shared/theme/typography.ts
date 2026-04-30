@@ -12,7 +12,7 @@ export const typography = {
     postText: { //applied
       fontSize: 15,
       lineHeight: 20,
-      fontFamily: 'Manrope_500Regular',
+      fontFamily: 'Manrope_500Medium',
     },
     bodySmall: {
       fontSize: 14,

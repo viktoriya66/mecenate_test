@@ -1,11 +1,7 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { InfiniteData, useMutation, useQueryClient } from '@tanstack/react-query';
 import { postsService } from '../../../services/api/posts.service';
-import { PostsResponse } from '../../../shared/types/common';
-
-type InfiniteFeedData = {
-  pages: PostsResponse[];
-  pageParams: Array<string | undefined>;
-};
+import { PostDetailResponse, PostsResponse } from '../../../shared/types/common';
+import { markPostLikeUpdateAsLocal } from './realtimeLikeGuards';
 
 export const useTogglePostLike = () => {
   const queryClient = useQueryClient();
@@ -14,13 +10,20 @@ export const useTogglePostLike = () => {
     mutationFn: (postId: string) => postsService.togglePostLike(postId),
 
     onMutate: async (postId) => {
+      markPostLikeUpdateAsLocal(postId);
       await queryClient.cancelQueries({ queryKey: ['feed'] });
+      await queryClient.cancelQueries({ queryKey: ['post', postId] });
 
-      const previousQueries = queryClient.getQueriesData<InfiniteFeedData>({
+      const previousFeedQueries = queryClient.getQueriesData<InfiniteData<PostsResponse>>({
         queryKey: ['feed'],
       });
 
-      queryClient.setQueriesData<InfiniteFeedData>(
+      const previousPostQuery = queryClient.getQueryData<PostDetailResponse>([
+        'post',
+        postId,
+      ]);
+
+      queryClient.setQueriesData<InfiniteData<PostsResponse>>(
         { queryKey: ['feed'] },
         (oldData) => {
           if (!oldData) return oldData;
@@ -52,17 +55,44 @@ export const useTogglePostLike = () => {
         },
       );
 
-      return { previousQueries };
+      queryClient.setQueryData<PostDetailResponse>(
+        ['post', postId],
+        (oldData) => {
+          if (!oldData) return oldData;
+
+          const currentPost = oldData.data.post;
+          const nextIsLiked = !currentPost.isLiked;
+
+          return {
+            ...oldData,
+            data: {
+              ...oldData.data,
+              post: {
+                ...currentPost,
+                isLiked: nextIsLiked,
+                likesCount: nextIsLiked
+                  ? currentPost.likesCount + 1
+                  : Math.max(0, currentPost.likesCount - 1),
+              },
+            },
+          };
+        },
+      );
+
+      return {
+        previousFeedQueries,
+        previousPostQuery,
+      };
     },
 
-    onError: (_error, _postId, context) => {
-      context?.previousQueries?.forEach(([queryKey, data]) => {
+    onError: (_error, postId, context) => {
+      context?.previousFeedQueries?.forEach(([queryKey, data]) => {
         queryClient.setQueryData(queryKey, data);
       });
-    },
 
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ['feed'] });
+      if (context?.previousPostQuery) {
+        queryClient.setQueryData(['post', postId], context.previousPostQuery);
+      }
     },
   });
 };

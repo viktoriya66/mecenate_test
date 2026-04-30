@@ -10,19 +10,18 @@ type UserRowProps = {
 
 export const UserRow = ({ avatarUrl, name, subtitle }: UserRowProps) => {
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, subtitle && styles.commentsContainer]}>
       <Avatar uri={avatarUrl} size={40} />
 
       <View style={styles.content}>
         <Text numberOfLines={1} style={styles.name}>
           {name}
         </Text>
-{/* 
         {subtitle ? (
-          <Text numberOfLines={2} style={styles.subtitle}>
+          <Text numberOfLines={1} style={styles.subtitle}>
             {subtitle}
           </Text>
-        ) : null} */}
+        ) : null} 
       </View>
     </View>
   );
@@ -35,6 +34,13 @@ const styles = StyleSheet.create({
     paddingTop: spacing.md,
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.lg,
+    backgroundColor: colors.surface,
+  },
+  commentsContainer: {
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.sm,
+    paddingLeft: 0,
+    paddingRight: spacing.md,
   },
   content: {
     flex: 1,
@@ -45,12 +51,11 @@ const styles = StyleSheet.create({
     ...typography.userName,
     color: colors.textPrimary,
   },
-//   subtitle: {
-//     marginTop: 2,
-//     fontSize: 14,
-//     lineHeight: 20,
-//     fontWeight: '400',
-//     color: colors.textSecondary,
-//     fontFamily: 'Manrope_400Regular',
-//   },
+  subtitle: {
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.textSecondary,
+    fontFamily: 'Manrope_500Medium',
+    flex: 1
+  },
 });

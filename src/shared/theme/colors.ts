@@ -4,7 +4,7 @@ export const colors = {
   
     textPrimary: '#111416',
     textSecondary: '#57626F',
-    //textMuted: '#8B93A7',
+    textMuted: '#A4AAB0',
 
     button: '#6115CD',
     buttonPressed: '#4E11A4',
@@ -15,7 +15,7 @@ export const colors = {
     accentPressed: '#5B22D7',
     accentSoft: '#F1EAFE',
   
-    icon: '#57626F',
+    // icon: '#57626F',
 
     actionBg: '#EFF2F7',
     actionBgPressed: '#DDDDDD',
@@ -26,5 +26,7 @@ export const colors = {
     actionBgLikedDisabled: '#FFBAD2',
     actionLikedText: '#FFEAF1',
 
-    skeleton: '#EEEFF1'
+    skeleton: '#EEEFF1',
+    border: '#E8ECEF',
+    inputBorder: '#EFF2F7'
   } as const;

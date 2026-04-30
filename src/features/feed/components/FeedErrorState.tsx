@@ -4,10 +4,11 @@ import { Image } from 'expo-image';
 import { StyleSheet, Text, View } from 'react-native';
 
 type FeedErrorStateProps = {
+  text: string;
   onRetry?: () => void;
 };
 
-export const FeedErrorState = ({ onRetry }: FeedErrorStateProps) => {
+export const FeedErrorState = ({ text, onRetry }: FeedErrorStateProps) => {
   return (
     <View style={styles.wrapper}>
         <Image style={styles.sticker} source={require('../../../../assets/images/sticker.png')}/>

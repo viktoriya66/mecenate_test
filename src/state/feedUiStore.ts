@@ -1,9 +1,10 @@
 import { makeAutoObservable } from 'mobx';
-import { PostTier } from '../shared/types/common';
+import { FeedFilterValue, PostTier } from '../shared/types/common';
 
 class FeedUiStore {
   tier: PostTier | undefined = undefined;
   simulateError = false;
+  filter: FeedFilterValue = 'all';
 
   constructor() {
     makeAutoObservable(this);
@@ -11,6 +12,10 @@ class FeedUiStore {
 
   setTier(value: PostTier | undefined) {
     this.tier = value;
+  }
+
+  setFilter(value: FeedFilterValue) {
+    this.filter = value;
   }
 
   setSimulateError(value: boolean) {

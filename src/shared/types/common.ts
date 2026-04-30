@@ -1,5 +1,7 @@
 export type PostTier = 'free' | 'paid';
 
+export type FeedFilterValue = 'all' | 'free' | 'paid';
+
 export type Author = {
   id: string;
   username: string;
@@ -40,12 +42,35 @@ export type PostsResponse = {
       hasMore: boolean;
     };
   };
+
+  export type PostDetailResponse = {
+    ok: boolean;
+    data: {
+      post: Post;
+    }
+  }
   
   export type LikeResponse = {
     ok: boolean;
     data: {
       isLiked: boolean;
       likesCount: number;
+    };
+  };
+
+  export type CommentsResponse = {
+    ok: boolean;
+    data: {
+      comments: Comment[]; 
+      nextCursor: string | null;  
+      hasMore: boolean; 
+    };
+  };
+  
+  export type CommentCreatedResponse = {
+    ok: boolean;
+    data: {
+      comment: Comment;
     };
   };
   
@@ -55,3 +80,33 @@ export type PostsResponse = {
     tier?: PostTier;
     simulate_error?: boolean;
   };
+
+  export type GetCommentsParams = {
+    limit?: number;
+    cursor?: string; 
+  };
+  
+  export type CreateCommentBody = {  
+    text: string; 
+  };
+
+  export type WsPingEvent = {
+    type: 'ping';
+  };
+  
+  export type WsLikeUpdatedEvent = {
+    type: 'like_updated';
+    postId: string;
+    likesCount: number;
+  };
+  
+  export type WsCommentAddedEvent = {
+    type: 'comment_added';
+    postId: string;
+    comment: Comment;
+  };
+  
+  export type WsEvent =
+    | WsPingEvent
+    | WsLikeUpdatedEvent
+    | WsCommentAddedEvent;

@@ -10,10 +10,17 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import { KeyboardProvider } from "react-native-keyboard-controller";
 import { useEffect } from 'react';
 import { queryClient } from '../services/query/queryClient';
+import { useAppRealtime } from '../features/feed/hooks/useAppRealtime';
 
 SplashScreen.preventAutoHideAsync();
+
+function RealtimeInit() {
+  useAppRealtime();
+  return null;
+}
 
 export default function RootLayout() {
   const [loaded] = useFonts({
@@ -34,16 +41,19 @@ export default function RootLayout() {
   }
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <StatusBar style="dark" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: {
-            backgroundColor: colors.background,
-          },
-        }}
-      />
-    </QueryClientProvider>
+    <KeyboardProvider>
+      <QueryClientProvider client={queryClient}>
+        <RealtimeInit />
+        <StatusBar style="dark" />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: {
+              backgroundColor: colors.background,
+            },
+          }}
+        />
+      </QueryClientProvider>
+    </KeyboardProvider>
   );
 }
